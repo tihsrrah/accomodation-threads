@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "accomodation-threads",
+  "permissions": {
+    "reddit": {
+      "asUser": ["SUBMIT_COMMENT"]
+    }
+  },
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "form": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "settings": {
+    "subreddit": {
+      "listingMode": {
+        "type": "select",
+        "label": "Allowed Listing Modes",
+        "helpText": "Choose whether users can post Seeking, Offering, or both.",
+        "options": [
+          { "label": "Both (Seeking & Offering)", "value": "both" },
+          { "label": "Seeking Only (e.g. Hostel / Flatmate Search)", "value": "seeking_only" },
+          { "label": "Offering Only (Vacant Rooms / Flats Only)", "value": "offering_only" }
+        ],
+        "defaultValue": "both"
+      },
+      "zones": {
+        "type": "string",
+        "label": "Regions / Zones / Hostels (comma-separated)",
+        "helpText": "Optional dropdown chips (e.g., South Delhi, Noida, Gurgaon). Leave blank to hide.",
+        "defaultValue": ""
+      },
+      "enabledTags": {
+        "type": "multiSelect",
+        "label": "Visible Preference & Policy Toggles",
+        "helpText": "Choose which buttons appear in the submission form. Subreddit mods can only pick from this curated, non-discriminatory list.",
+        "options": [
+          { "label": "Bachelor-friendly", "value": "Bachelor-friendly" },
+          { "label": "Couple-friendly", "value": "Couple-friendly" },
+          { "label": "Queer-friendly", "value": "Queer-friendly" },
+          { "label": "Pet-friendly", "value": "Pet-friendly" },
+          { "label": "Student-friendly", "value": "Student-friendly" },
+          { "label": "Working Professionals", "value": "Working Professionals" },
+          { "label": "Short-term / Flexible Stay", "value": "Short-term / Flexible Stay" },
+          { "label": "WFH-friendly", "value": "WFH-friendly" },
+          { "label": "No Curfew", "value": "No Curfew" },
+          { "label": "Owner-free", "value": "Owner-free" },
+          { "label": "Smoke & Alcohol-free", "value": "Smoke & Alcohol-free" }
+        ],
+        "defaultValue": [
+          "Bachelor-friendly",
+          "Couple-friendly",
+          "Queer-friendly",
+          "Pet-friendly",
+          "Student-friendly",
+          "Working Professionals",
+          "Short-term / Flexible Stay",
+          "WFH-friendly",
+          "No Curfew",
+          "Owner-free",
+          "Smoke & Alcohol-free"
+        ]
+      },
+      "enforceFormOnly": {
+        "type": "boolean",
+        "label": "Enforce Form-Only Top-Level Comments",
+        "helpText": "Automatically remove top-level comments on megathreads that were not submitted via this form.",
+        "defaultValue": true
+      },
+      "cardBadge": {
+        "type": "string",
+        "label": "Post Card — Top Pill Badge",
+        "defaultValue": "🏠 Structured Megathread"
+      },
+      "cardTitle": {
+        "type": "string",
+        "label": "Post Card — Main Heading",
+        "defaultValue": "Accommodation & Flatmate Finder"
+      },
+      "cardDescription": {
+        "type": "string",
+        "label": "Post Card — Description Text",
+        "defaultValue": "Post a standardized listing below. It will publish directly in the comments under your account. Edit your comment anytime to mark it [FILLED]."
+      },
+      "seekingButtonLabel": {
+        "type": "string",
+        "label": "Seeking Button Label",
+        "defaultValue": "🔍 I'm Seeking a Place / Flatmate"
+      },
+      "offeringButtonLabel": {
+        "type": "string",
+        "label": "Offering Button Label",
+        "defaultValue": "🔑 I'm Offering a Room / Flat"
+      },
+      "cardFooterTip": {
+        "type": "string",
+        "label": "Post Card — Bottom Tip / Note",
+        "defaultValue": "Tip: Sort comments by New to browse latest listings • Replies are open for discussion"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create Accommodation Megathread",
+        "description": "Post a structured Accommodation & Flatmate interactive megathread",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      }
+    ]
+  },
+  "forms": {
+    "createThreadForm": "/internal/form/create-thread"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onCommentCreate": "/internal/triggers/on-comment-create"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "accomodation_thre_dev"
+  }
+}
