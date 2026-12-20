@@ -1,18 +1,8 @@
 # Accommodation Threads
 
-A Reddit Devvit web application to create clean and standardized accomodation megathreads for housing, PG/hostel, and flatmate/roommate search as well as offering places for rent, where users submit formatted listings directly under their own accounts with moderator controls 
+A Reddit Devvit web application for moderators to create clean and standardized accommodation megathreads for housing, PG/hostel, and flatmate/roommate search as well as offering places for rent, where users submit formatted listings directly under their own accounts.
 
-> **Disclaimer: Non-Discrimination Policy**
->
-> ## Fair & Inclusive Listing Policy
->
-> This app is not designed to promote existing discriminatory practices in housing/accommodation listings and search. This includes, but is not limited to Race, Religion, Caste, Region, Food or dietary habits etc.
->
-> While it can in no way prevent users from denying a request when directly contacted, this app is not going promote these practices through its preference or policy toggles.
->
-> Subreddit moderators can choose which toggles to show out of the determined list, but cannot add custom tags for this reason.  (If you feel a practical, inclusive tag is missing, feel free to suggest it)
->
-> Subreddit moderators are expected to review and act on any discriminatory criteria written inside free-text fields (such as the details and contact section) in line with their community rules and Reddit's Content Policy.
+The posts/threads made through the app reduce the need to use a custom automod script and allow for clean, visually intuitive and dedicated megathreads.
 
 ---
 
@@ -22,9 +12,20 @@ A Reddit Devvit web application to create clean and standardized accomodation me
 - **Structured Listings:** Standardizes locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and details—published directly as a comment under the user's own account.
 - **Custom Regions / Zones:** Optional comma-separated list of areas, neighborhoods, or hostels displayed as selectable chips.
 - **Curated Preference & Policy Toggles:** Enable or disable from 11 locked tags (`Bachelor-friendly`, `Couple-friendly`, `Queer-friendly`, `Pet-friendly`, `Student-friendly`, `Working Professionals`, `Short-term / Flexible Stay`, `WFH-friendly`, `No Curfew`, `Owner-free`, `Smoke & Alcohol-free`).
-- **Customizable Post Card:** Moderators can edit the badge, heading, description, button labels, and footer tip directly from Mod Tools.
+- **Customizable Post Card:** Moderators can edit the text of badge, heading, description, button labels, and footer tip directly from Mod Tools.
 - **Form-Only Enforcement (Optional):** Automatically removes top-level comments on megathreads that were not submitted through the form, while leaving replies open for discussion.
 
+> **Disclaimer: Non-Discrimination Policy**
+>
+> ## Fair & Inclusive Listings
+>
+> This app is not designed to promote existing discriminatory practices in housing/accommodation listings and search. This includes, but is not limited to Race, Religion, Caste, Region, Food or dietary habits etc.
+>
+> While it can in no way prevent users from denying a request when directly contacted, this app is not going promote these practices through its preference or policy toggles.
+>
+> Subreddit moderators can choose which toggles to show out of the determined list, but cannot add custom tags for this reason.  (If you feel a practical, inclusive tag is missing, feel free to suggest it)
+>
+> Subreddit moderators are expected to review and act on any discriminatory criteria written inside free-text fields (such as the details and contact section) in line with their community rules and Reddit's Content Policy.
 ---
 
 ## Tech Stack
