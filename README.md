@@ -67,7 +67,7 @@ How posting works:
    - **Enforce Form-Only Top-Level Comments**
    - **Post Card & Button Text**
 3. Open the subreddit menu (**•••**) and select **Create Accommodation Megathread** to publish your thread with a custom title.
-4. Pin the post and recommend users sort comments by **New**.
+
 
 ---
 
