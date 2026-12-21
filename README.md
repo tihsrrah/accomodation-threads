@@ -1,25 +1,57 @@
 # Accommodation Threads
 
-A Reddit Devvit app that lets moderators create clean, standardized megathreads for housing, PG/hostel, and flatmate/roommate searches as well as rental listings. Users submit formatted listings directly as comments under their own accounts—reducing the need for custom AutoMod scripts.
+A Reddit Devvit web application for moderators to create clean and standardized accommodation megathreads for housing, PG/hostel, and flatmate/roommate search as well as offering places for rent, where users submit formatted listings directly under their own accounts.
+
+The posts/threads made through the app reduce the need to use a custom automod script and allow for clean, visually intuitive and dedicated megathreads.
 
 ---
 
 ## Features
 
-- **Two Listing Modes (or Both):** Configure subreddits for *Seeking*, *Offering*, or *Both*.
-- **Structured Listings:** Standardizes locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and details—posted directly as a comment under the user's own account.
-- **Custom Regions / Zones:** Optional comma-separated list of areas, neighborhoods, or hostels displayed as selectable chips.
-- **Curated Preference & Policy Toggles:** Enable or disable from 11 locked tags (`Bachelor-friendly`, `Couple-friendly`, `Queer-friendly`, `Pet-friendly`, `Student-friendly`, `Working Professionals`, `Short-term / Flexible Stay`, `WFH-friendly`, `No Curfew`, `Owner-free`, `Smoke & Alcohol-free`).
-- **Customizable Post Card:** Edit the badge, heading, description, button labels, and footer tip directly from Mod Tools.
-- **Form-Only Enforcement (Optional):** Automatically removes top-level comments on megathreads that were not submitted through the form, while leaving replies open for discussion.
+- **Two Listing Modes**
+- **Structured Listings:** Standardizes locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and details; posted directly as a comment under the user's own account.
+- **Custom Regions/Zones:**
+- **Preference & Policy Toggles**
+- **Top-level comment enforcement**
+- **Auto post sort set to New**
+### For mods
 
-> **Disclaimer: Non-Discrimination Policy — Fair & Inclusive Listings**
+What you can change in the form (from App settings):
+- Listing modes: allow Seeking, Offering, or both.
+- Regions/zones: add a comma separated list of areas, neighborhoods, or hostels. These show up as selectable buttons in the form (leave blank if you don't need them).
+- Preference and policy tags: enable or disable tags from a fixed list of 11 (`Bachelor-friendly`, `Couple-friendly`, `Queer-friendly`, `Pet-friendly`, `Student-friendly`, `Working Professionals`, `Short-term / Flexible Stay`, `WFH-friendly`, `No Curfew`, `Owner-free`, `Smoke & Alcohol-free`). You can't add custom tags.
+- Edit the text on the post card; Badge text, heading, description, Seeking/Offering button labels, and the footer tip.
+- Turn on form only enforcement to auto remove top-level comments that weren't posted through the form(thus don't follow the format), no automod rule needed. Replies stay open so people can still discuss under listings.
+
+While making a post:
+- Edit your own post title while creating a megathread from the subreddit menu. 
+
+
+
+
+### For users
+
+On the megathread, users see a post card with the mod's text, the Seeking and/or Offering buttons (depending on what the sub allows), and their own username noted on the card.
+
+Inside the form, they fill in the standardized fields (locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and a details/contact box). Regions/zones (if mods added them) and Preference and policy tags appear as selectable buttons
+
+How posting works:
+1. Open the megathread and click the Seeking or Offering button on the post card.
+2. Fill out the form fields, pick a region/zone if shown, and select any tags that fit.
+3. Submit it. The listing gets formatted and posted as a regular comment under the user's own Reddit account.
+4. Edit the comment anytime later (like adding `[FILLED]`). Replies stay open underneath for questions or follow ups.
+
+- **[Screenshots](https://github.com/tihsrrah/accomodation-threads/blob/main/DEVELOPMENT.md#screenshots)** — UI previews of the post card, form, comments, and mod menu
+
+> **Disclaimer: Non-Discrimination Policy**
 >
-> This app is not designed to promote existing discriminatory practices in housing/accommodation listings and search. This includes, but is not limited to, race, religion, caste, region, food or dietary habits, etc.
+> ## Fair & Inclusive Listings
 >
-> While it cannot prevent users from denying a request when directly contacted, this app is not going to promote these practices through its preference or policy toggles.
+> This app is not designed to promote existing discriminatory practices in housing/accommodation listings and search. This includes, but is not limited to Race, Religion, Caste, Region, Food or dietary habits etc.
 >
-> Subreddit moderators can choose which toggles to show from the predefined list, but cannot add custom tags for this reason. (If you feel a practical, inclusive tag is missing, feel free to suggest it.)
+> While it can in no way prevent users from denying a request when directly contacted, this app is not going promote these practices through its preference or policy toggles.
+>
+> Subreddit moderators can choose which toggles to show out of the determined list, but cannot add custom tags for this reason.  (If you feel a practical, inclusive tag is missing, feel free to suggest it)
 >
 > Subreddit moderators are expected to review and act on any discriminatory criteria written inside free-text fields (such as the details and contact section) in line with their community rules and Reddit's Content Policy.
 
@@ -48,7 +80,7 @@ A Reddit Devvit app that lets moderators create clean, standardized megathreads 
 
 ## View more
 
-Have a suggestion for a practical, non-discriminatory toggle or ran into an issue? Reach out via GitHub below.
+Have a suggestion for a practical, non-discriminatory toggle or ran into an issue? Reach out via Feedback or github.
 
 - **[Screenshots](https://github.com/tihsrrah/accomodation-threads/blob/main/DEVELOPMENT.md#screenshots)** — UI previews of the post card, form, comments, and mod menu
 - **[Developer Docs](https://github.com/tihsrrah/accomodation-threads/blob/main/DEVELOPMENT.md)** — Tech stack, project structure, and local setup
