@@ -11,6 +11,12 @@ forms.post('/create-thread', async (c) => {
     const title = body.postTitle?.trim() || '🏠 Accommodation & Flatmate Megathread — Post & Browse Here';
     const post = await createPost(title);
 
+    try {
+      await post.setSuggestedCommentSort('NEW');
+    } catch (sortError) {
+      console.error('Failed to set suggested sort to NEW:', sortError);
+    }
+
     return c.json<UiResponse>(
       {
         navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
