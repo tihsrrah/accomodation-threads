@@ -2,6 +2,7 @@ import './index.css';
 
 import { context, requestExpandedMode } from '@devvit/web/client';
 import { StrictMode, useEffect, useState } from 'react';
+import type React from 'react';
 import { createRoot } from 'react-dom/client';
 import type { ListingType, MegathreadConfigResponse } from '../shared/api';
 

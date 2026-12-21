@@ -2,6 +2,7 @@ import './index.css';
 
 import { navigateTo } from '@devvit/web/client';
 import { StrictMode, useEffect, useState } from 'react';
+import type React from 'react';
 import { createRoot } from 'react-dom/client';
 import type {
   ApiErrorResponse,
