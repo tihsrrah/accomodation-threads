@@ -6,6 +6,9 @@
       "asUser": ["SUBMIT_COMMENT"]
     }
   },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -125,7 +128,6 @@
     "createThreadForm": "/internal/form/create-thread"
   },
   "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install",
     "onCommentCreate": "/internal/triggers/on-comment-create"
   },
   "scripts": {
