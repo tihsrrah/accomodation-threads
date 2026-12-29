@@ -7,9 +7,12 @@ export const forms = new Hono();
 
 forms.post('/create-thread', async (c) => {
   try {
-    const body = await c.req.json<{ postTitle?: string }>();
-    const title = body.postTitle?.trim() || '🏠 Accommodation & Flatmate Megathread — Post & Browse Here';
-    const post = await createPost(title);
+    const body = await c.req.json<{ postTitle?: string; postSize?: string | string[] }>();
+    const title =
+      body.postTitle?.trim() || '🏠 Accommodation & Flatmate Megathread — Post & Browse Here';
+    const rawSize = Array.isArray(body.postSize) ? body.postSize[0] : body.postSize;
+    const heightPixels: 140 | 320 = rawSize === 'narrow' ? 140 : 320;
+    const post = await createPost(title, heightPixels);
 
     try {
       await post.setSuggestedCommentSort('NEW');

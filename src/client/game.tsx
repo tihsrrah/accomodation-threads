@@ -60,8 +60,8 @@ export const App = () => {
   }, []);
 
   const isOffering = listingType === 'OFFERING';
-  const seekingLabel = config?.seekingButtonLabel || "🔍 I'm Seeking a Place / Flatmate";
-  const offeringLabel = config?.offeringButtonLabel || "🔑 I'm Offering a Room / Flat";
+  const seekingLabel = config?.seekingButtonLabel || '🔍 Seeking Place/Flatmate';
+  const offeringLabel = config?.offeringButtonLabel || '🔑 Offering Place/Flat';
 
   const toggleZone = (zone: string) => {
     if (isOffering) {
@@ -230,7 +230,7 @@ export const App = () => {
 
         <div className="flex flex-col gap-1">
           <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
-            Exact Locality / Landmark / Metro *
+            Exact Locality / Landmark / Transit *
           </label>
           <input
             type="text"
@@ -239,8 +239,8 @@ export const App = () => {
             onChange={(e) => setLocality(e.target.value)}
             placeholder={
               isOffering
-                ? 'e.g., Sector 62, Near Electronic City Metro'
-                : 'e.g., Malviya Nagar, Saket, or Yellow Line'
+                ? 'e.g., Street, landmark, or nearest station'
+                : 'e.g., Area, landmark, or nearest station'
             }
             className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
           />
@@ -343,8 +343,8 @@ export const App = () => {
             onChange={(e) => setDetails(e.target.value)}
             placeholder={
               isOffering
-              ? 'Include furnished status, amenities (AC, Wi-Fi, attached washroom, kitchen, parking, power backup), brokerage/utilities split, house rules (e.g., quiet hours, guest policy), and how to reach you (Reddit Chat/DM). Please keep listings inclusive and free of discriminatory criteria.'
-              : 'Share a bit about yourself, your preferred living setup (e.g., move-in ready, replacement flatmate, quiet hours, utilities split), must-have amenities, and how to reach you (Reddit Chat/DM). Please keep requests respectful and free of discriminatory criteria.'
+                ? 'Include furnished status, amenities (AC, Wi-Fi, attached washroom, kitchen, parking, power backup), brokerage/utilities split, house rules (e.g., quiet hours, guest policy), and how to reach you (Reddit Chat/DM). Please keep listings inclusive and free of discriminatory criteria.'
+                : 'Share a bit about yourself, your preferred living setup (e.g., move-in ready, replacement flatmate, quiet hours, utilities split), must-have amenities, and how to reach you (Reddit Chat/DM). Please keep requests respectful and free of discriminatory criteria.'
             }
             className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
           />

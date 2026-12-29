@@ -25,7 +25,7 @@
     "dir": "dist/server",
     "entry": "index.cjs"
   },
-  "settings": {
+"settings": {
     "subreddit": {
       "listingMode": {
         "type": "select",
@@ -81,46 +81,67 @@
         "helpText": "Automatically remove top-level comments on megathreads that were not submitted via this form.",
         "defaultValue": true
       },
-      "cardBadge": {
-        "type": "string",
-        "label": "Post Card — Top Pill Badge",
-        "defaultValue": "🏠 Structured Megathread"
-      },
-      "cardTitle": {
-        "type": "string",
-        "label": "Post Card — Main Heading",
-        "defaultValue": "Accommodation & Flatmate Finder"
-      },
       "cardDescription": {
         "type": "string",
         "label": "Post Card — Description Text",
-        "defaultValue": "Post a standardized listing below. It will publish directly in the comments under your account. Edit your comment anytime to mark it [FILLED]."
+        "helpText": "Max 75 characters.\nLeave blank to use default: \"Post a formatted comment listing. Edit to mark [FILLED].\"",
+        "defaultValue": "Post a formatted comment listing. Edit to mark [FILLED].",
+        "validationEndpoint": "/internal/settings/validate-card-desc"
+      },
+      "cardDetails": {
+        "type": "string",
+        "label": "Post Card — Extra Details (Regular 320px only)",
+        "helpText": "Max 300 characters. Hidden on Narrow (140px) cards.\nLeave blank to use default: \"Listings publish directly under your account. Replies are open for discussion, and DMs go straight to you.\"",
+        "defaultValue": "Listings publish directly under your account. Replies are open for discussion, and DMs go straight to you.",
+        "validationEndpoint": "/internal/settings/validate-card-details"
       },
       "seekingButtonLabel": {
         "type": "string",
         "label": "Seeking Button Label",
-        "defaultValue": "🔍 I'm Seeking a Place / Flatmate"
+        "helpText": "Max 28 characters (emoji included).\nLeave blank to use default: \"🔍 Seeking Place/Flatmate\"",
+        "defaultValue": "🔍 Seeking Place/Flatmate",
+        "validationEndpoint": "/internal/settings/validate-seeking-label"
       },
       "offeringButtonLabel": {
         "type": "string",
         "label": "Offering Button Label",
-        "defaultValue": "🔑 I'm Offering a Room / Flat"
+        "helpText": "Max 28 characters (emoji included).\nLeave blank to use default: \"🔑 Offering Place/Flat\"",
+        "defaultValue": "🔑 Offering Place/Flat",
+        "validationEndpoint": "/internal/settings/validate-offering-label"
       },
       "cardFooterTip": {
         "type": "string",
         "label": "Post Card — Bottom Tip / Note",
-        "defaultValue": "Tip: Sort comments by New to browse latest listings • Replies are open for discussion"
+        "helpText": "Max 45 characters.\nLeave blank to use default: \"Browse listings through the search option\"",
+        "defaultValue": "Browse listings through the search option",
+        "validationEndpoint": "/internal/settings/validate-card-tip"
       }
     }
   },
-  "menu": {
+"menu": {
     "items": [
       {
         "label": "Create Accommodation Megathread",
-        "description": "Post a structured Accommodation & Flatmate interactive megathread",
+        "description": "Post a structured megathread (Regular 320px or Narrow 140px — resizable later)",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Resize Megathread to Regular (320px)",
+        "description": "Switch an existing megathread post to Regular height (320px)",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/resize-regular"
+      },
+      {
+        "label": "Resize Megathread to Narrow (140px)",
+        "description": "Switch an existing megathread post to Narrow height (140px)",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/resize-narrow"
       }
     ]
   },

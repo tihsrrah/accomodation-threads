@@ -9,8 +9,9 @@ The posts/threads made through the app reduce the need to use a custom automod s
 ## Features
 
 - **Two Listing Modes**
+- **Two Card Sizes:** Regular (320px) and Narrow (140px), resizable anytime
 - **Structured Listings:** Standardizes locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and details; posted directly as a comment under the user's own account.
-- **Custom Regions/Zones:**
+- **Custom Regions/Zones**
 - **Preference & Policy Toggles**
 - **Top-level comment enforcement**
 - **Auto post sort set to New**
@@ -24,14 +25,16 @@ What you can change in the form (from App settings):
 - Turn on form only enforcement to auto remove top-level comments that weren't posted through the form(thus don't follow the format), no automod rule needed. Replies stay open so people can still discuss under listings.
 
 While making a post:
-- Edit your own post title while creating a megathread from the subreddit menu. 
+While making a post:
+- Edit your own post title and choose a card size (**Regular (320px)** or **Narrow (140px)**) while creating a megathread from the subreddit menu.
+- Resize an existing megathread anytime from the post's mod menu.
 
 
 
 
 ### For users
 
-On the megathread, users see a post card with the mod's text, the Seeking and/or Offering buttons (depending on what the sub allows), and their own username noted on the card.
+On the megathread, users see a post card with the mod's text and the Seeking and/or Offering buttons (depending on what the sub allows).
 
 Inside the form, they fill in the standardized fields (locality, property/accommodation type, sharing/room setup, budget/rent, move-in date, and a details/contact box). Regions/zones (if mods added them) and Preference and policy tags appear as selectable buttons
 
@@ -66,7 +69,7 @@ How posting works:
    - **Visible Preference & Policy Toggles** (multi-select from the curated list)
    - **Enforce Form-Only Top-Level Comments**
    - **Post Card & Button Text**
-3. Open the subreddit menu (**•••**) and select **Create Accommodation Megathread** to publish your thread with a custom title.
+3. Open the subreddit menu (**•••**) and select **Create Accommodation Megathread** to publish your thread with a custom title and card size (**Regular (320px)** or **Narrow (140px)**). Existing threads can be resized anytime from the post menu.
 
 
 ---
@@ -85,3 +88,9 @@ Have a suggestion for a practical, non-discriminatory toggle or ran into an issu
 - **[Screenshots](https://github.com/tihsrrah/accomodation-threads/blob/main/DEVELOPMENT.md#screenshots)** — UI previews of the post card, form, comments, and mod menu
 - **[Developer Docs](https://github.com/tihsrrah/accomodation-threads/blob/main/DEVELOPMENT.md)** — Tech stack, project structure, and local setup
 - **[Source Code](https://github.com/tihsrrah/accomodation-threads)** — GitHub repository
+
+---
+
+## Updates
+
+- **v0.1.2:** Added two card/post sizes; **Regular (320px)** and **Narrow (140px)**. Can be resized after posting from mod menu. Simplified the post card.

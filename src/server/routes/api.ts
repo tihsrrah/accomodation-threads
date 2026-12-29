@@ -45,9 +45,8 @@ api.get('/config', async (c) => {
       rawMode,
       rawZones,
       rawEnabledTags,
-      rawBadge,
-      rawTitle,
       rawDesc,
+      rawDetails,
       rawSeekingLabel,
       rawOfferingLabel,
       rawFooterTip,
@@ -56,9 +55,8 @@ api.get('/config', async (c) => {
       settings.get<string | string[]>('listingMode'),
       settings.get<string>('zones'),
       settings.get<string[]>('enabledTags'),
-      settings.get<string>('cardBadge'),
-      settings.get<string>('cardTitle'),
       settings.get<string>('cardDescription'),
+      settings.get<string>('cardDetails'),
       settings.get<string>('seekingButtonLabel'),
       settings.get<string>('offeringButtonLabel'),
       settings.get<string>('cardFooterTip'),
@@ -77,18 +75,17 @@ api.get('/config', async (c) => {
       listingMode,
       zones: parseCommaList(rawZones),
       enabledTags: getEnabledTags(rawEnabledTags),
-      cardBadge: getStringSetting(rawBadge, '🏠 Structured Megathread'),
-      cardTitle: getStringSetting(rawTitle, 'Accommodation & Flatmate Finder'),
       cardDescription: getStringSetting(
         rawDesc,
-        'Post a standardized listing below. It will publish directly in the comments under your account. Edit your comment anytime to mark it [FILLED].'
+        'Post a formatted comment listing. Edit to mark [FILLED].'
       ),
-      seekingButtonLabel: getStringSetting(rawSeekingLabel, "🔍 I'm Seeking a Place / Flatmate"),
-      offeringButtonLabel: getStringSetting(rawOfferingLabel, "🔑 I'm Offering a Room / Flat"),
-      cardFooterTip: getStringSetting(
-        rawFooterTip,
-        'Tip: Sort comments by New to browse latest listings • Replies are open for discussion'
+      cardDetails: getStringSetting(
+        rawDetails,
+        'Listings publish directly under your account. Replies are open for discussion, and DMs go straight to you.'
       ),
+      seekingButtonLabel: getStringSetting(rawSeekingLabel, '🔍 Seeking Place/Flatmate'),
+      offeringButtonLabel: getStringSetting(rawOfferingLabel, '🔑 Offering Place/Flat'),
+      cardFooterTip: getStringSetting(rawFooterTip, 'Browse listings through the search option'),
     });
   } catch (error) {
     console.error('Error loading megathread config:', error);

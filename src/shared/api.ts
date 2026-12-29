@@ -24,8 +24,7 @@ export type MegathreadConfigResponse = {
   listingMode: ListingModeSetting;
   zones: string[];
   enabledTags: string[];
-  cardBadge: string;
-  cardTitle: string;
+  cardDetails: string;
   cardDescription: string;
   seekingButtonLabel: string;
   offeringButtonLabel: string;

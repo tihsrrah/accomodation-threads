@@ -26,14 +26,18 @@ accomodation-threads/
 │   └── settings-post.png
 ├── src/
 │   ├── client/
-│   │   ├── splash.tsx       # Inline post card entrypoint
+│   │   ├── splash.tsx       # Inline post card entrypoint (Regular 320px / Narrow 140px)
 │   │   └── game.tsx         # Expanded listing submission form
 │   ├── server/
-│   │   └── routes/
-│   │       ├── api.ts       # GET /api/config, POST /api/submit-listing
-│   │       ├── forms.ts     # Create megathread modal handler & suggested sort
-│   │       ├── menu.ts      # Moderator menu item handler
-│   │       └── triggers.ts  # onAppInstall, onCommentCreate
+│   │   ├── core/
+│   │   │   └── post.ts      # createPost with heightPixels (140 / 320) & Redis tracking
+│   │   ├── routes/
+│   │   │   ├── api.ts       # GET /api/config, POST /api/submit-listing
+│   │   │   ├── forms.ts     # Create megathread modal (title + size) & suggested sort
+│   │   │   ├── menu.ts      # Create modal & Regular (320px) / Narrow (140px) resize handlers
+│   │   │   ├── settings.ts  # Character-limit validation endpoints (/internal/settings/*)
+│   │   │   └── triggers.ts  # onAppInstall, onCommentCreate
+│   │   └── index.ts         # Hono server entrypoint & router mounts
 │   └── shared/
 │       └── api.ts           # Shared types & ALLOWED_TAGS allowlist
 ├── devvit.json
@@ -74,13 +78,25 @@ All subreddit settings live under `settings.subreddit` in `devvit.json`:
 - `zones` — optional comma-separated list of areas/hostels
 - `enabledTags` — `multiSelect` toggle list restricted to `ALLOWED_TAGS`
 - `enforceFormOnly` — boolean to remove non-form top-level comments
-- `cardBadge`, `cardTitle`, `cardDescription`, `seekingButtonLabel`, `offeringButtonLabel`, `cardFooterTip` — inline card copy
+- `cardDescription` — inline card description (max 75 chars)
+- `cardDetails` — extra details shown on Regular (320px) cards only; hidden on Narrow (140px) (max 300 chars)
+- `seekingButtonLabel`, `offeringButtonLabel` — button labels, emoji included (max 28 chars each)
+- `cardFooterTip` — bottom tip line (max 45 chars)
+
+All five card text fields validate on save via `validationEndpoint` routes under `/internal/settings/*`; blank/whitespace values fall back to defaults.
+
+**Menu items:**
+- Subreddit menu (`createThreadForm`) includes a `postSize` select field (`regular` = 320px, `narrow` = 140px).
+- Two post-level mod actions (`location: "post"`, `postFilter: "currentApp"`, `forUserType: "moderator"`) call `/internal/menu/resize-regular` and `/internal/menu/resize-narrow` to resize existing megathreads in place.
 
 ---
 
 ## Key Implementation Notes
 
 - **Automatic Comment Sorting:** `src/server/routes/forms.ts` calls `post.setSuggestedCommentSort('NEW')` inside a separate `try/catch` right after creating a megathread so new listings appear newest-first by default without risking the post creation flow if Reddit rejects the sort call.
+- **Post Height & Resizing:** `src/server/core/post.ts` calls `post.setCustomPostStyles({ heightPixels })` immediately after `reddit.submitCustomPost` to set `320` or `140` pixels, and `src/server/routes/menu.ts` uses the same call to resize existing posts in place. Note that `EntrypointHeight` is a numeric enum (`1` = `REGULAR`, `2` = `TALL`, `3` = `SHORT`) rather than a string union, and `setCustomPostStyles` is still marked Experimental in Devvit.
+- **Responsive Card Layout:** `src/client/splash.tsx` switches between Narrow (`140px`) and Regular (`320px`) via CSS height media queries (`[@media(max-height:220px)]`). Narrow hides `cardDetails` and scopes `line-clamp` strictly below `220px` so Regular cards don't truncate unnecessarily. Buttons stay side-by-side (`grid-cols-2`) on both web and mobile.
+- **Settings Validation:** Because Devvit string settings don't enforce a live UI `maxLength` cap, `src/server/routes/settings.ts` counts `[...raw.trim()].length` on save so emojis count as 1 character instead of 2 UTF-16 code units.
 
 ---
 
