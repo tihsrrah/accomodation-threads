@@ -37,7 +37,10 @@ export type SubmitListingRequest = {
   locality: string;
   propertyType: string;
   sharingType: string;
-  budget: string;
+  monthlyRent?: string;
+  minBudget?: string;
+  maxBudget?: string;
+  rentNote?: string;
   moveIn: string;
   tags: string[];
   details: string;

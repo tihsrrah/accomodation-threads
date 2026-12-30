@@ -11,6 +11,21 @@ import type {
   SubmitListingResponse,
 } from '../shared/api';
 
+const RENT_NOTE_MAX_LENGTH = 60;
+const AMOUNT_REGEX = /^(?:\d+|\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)$/;
+
+function parseAmountInput(raw: string): number | null {
+  const cleaned = raw.trim();
+  if (!cleaned || !AMOUNT_REGEX.test(cleaned)) return null;
+  const amount = Number(cleaned.replace(/,/g, ''));
+  return Number.isSafeInteger(amount) && amount > 0 ? amount : null;
+}
+
+function formatAmountOnBlur(raw: string): string {
+  const parsed = parseAmountInput(raw);
+  return parsed === null ? raw : parsed.toLocaleString('en-IN');
+}
+
 export const App = () => {
   const [config, setConfig] = useState<MegathreadConfigResponse | null>(null);
   const [loadingConfig, setLoadingConfig] = useState(true);
@@ -29,7 +44,10 @@ export const App = () => {
   const [locality, setLocality] = useState('');
   const [propertyType, setPropertyType] = useState('');
   const [sharingType, setSharingType] = useState('');
-  const [budget, setBudget] = useState('');
+  const [monthlyRent, setMonthlyRent] = useState('');
+  const [maxBudget, setMaxBudget] = useState('');
+  const [minBudget, setMinBudget] = useState('');
+  const [rentNote, setRentNote] = useState('');
   const [moveIn, setMoveIn] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [details, setDetails] = useState('');
@@ -83,9 +101,42 @@ export const App = () => {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (!locality.trim() || !budget.trim() || !moveIn.trim() || !details.trim()) {
-      setErrorMsg('Please fill in Locality, Budget, Move-in Date, and Details.');
-      return;
+    if (isOffering) {
+      if (!locality.trim() || !monthlyRent.trim() || !moveIn.trim() || !details.trim()) {
+        setErrorMsg('Please fill in Locality, Monthly Rent, Available From, and Details.');
+        return;
+      }
+      if (parseAmountInput(monthlyRent) === null) {
+        setErrorMsg(
+          "Monthly Rent: enter a valid whole amount using digits only (e.g., 12000 or 12,000). Avoid 'k', decimals, ₹, or text."
+        );
+        return;
+      }
+    } else {
+      if (!locality.trim() || !maxBudget.trim() || !moveIn.trim() || !details.trim()) {
+        setErrorMsg('Please fill in Locality, Max Budget, Target Move-in Date, and Details.');
+        return;
+      }
+      const parsedMax = parseAmountInput(maxBudget);
+      if (parsedMax === null) {
+        setErrorMsg(
+          "Max Budget: enter a valid whole amount using digits only (e.g., 15000 or 15,000). Avoid 'k', decimals, ₹, or text."
+        );
+        return;
+      }
+      if (minBudget.trim()) {
+        const parsedMin = parseAmountInput(minBudget);
+        if (parsedMin === null) {
+          setErrorMsg(
+            "Min Budget: enter a valid whole amount using digits only (e.g., 10000 or 10,000). Avoid 'k', decimals, ₹, or text."
+          );
+          return;
+        }
+        if (parsedMin > parsedMax) {
+          setErrorMsg('Min Budget cannot be greater than Max Budget.');
+          return;
+        }
+      }
     }
 
     setSubmitting(true);
@@ -99,7 +150,13 @@ export const App = () => {
           locality: locality.trim(),
           propertyType: propertyType.trim(),
           sharingType: sharingType.trim(),
-          budget: budget.trim(),
+          ...(isOffering
+            ? { monthlyRent: monthlyRent.trim() }
+            : {
+                maxBudget: maxBudget.trim(),
+                minBudget: minBudget.trim(),
+              }),
+          rentNote: rentNote.trim(),
           moveIn: moveIn.trim(),
           tags: selectedTags,
           details: details.trim(),
@@ -166,7 +223,7 @@ export const App = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 px-4 py-5">
-      <form onSubmit={handleSubmit} className="max-w-lg mx-auto flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="max-w-2xl mx-auto flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <h1 className="text-lg font-bold">{isOffering ? offeringLabel : seekingLabel}</h1>
 
@@ -174,7 +231,10 @@ export const App = () => {
             <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-gray-100 dark:bg-zinc-800">
               <button
                 type="button"
-                onClick={() => setListingType('SEEKING')}
+                onClick={() => {
+                  setListingType('SEEKING');
+                  setErrorMsg(null);
+                }}
                 className={`py-2 px-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer truncate ${
                   !isOffering
                     ? 'bg-blue-600 text-white shadow-sm'
@@ -188,6 +248,7 @@ export const App = () => {
                 onClick={() => {
                   setListingType('OFFERING');
                   setSelectedZones((prev) => prev.slice(0, 1));
+                  setErrorMsg(null);
                 }}
                 className={`py-2 px-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer truncate ${
                   isOffering
@@ -274,34 +335,107 @@ export const App = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
-              {isOffering ? 'Monthly Rent & Deposit *' : 'Monthly Budget *'}
-            </label>
-            <input
-              type="text"
-              required
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-              placeholder={isOffering ? 'e.g., ₹16,000/mo + 30k deposit' : 'e.g., Up to ₹15,000/mo'}
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
-            />
-          </div>
+        <div className="flex flex-col gap-1">
+          <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
+            {isOffering ? 'Monthly Rent *' : 'Monthly Budget *'}
+          </label>
 
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
-              {isOffering ? 'Available From *' : 'Target Move-in Date *'}
-            </label>
-            <input
-              type="text"
-              required
-              value={moveIn}
-              onChange={(e) => setMoveIn(e.target.value)}
-              placeholder="e.g., Immediate / 1st Jan"
-              className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
-            />
-          </div>
+          {isOffering ? (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5">
+              <input
+                type="text"
+                inputMode="numeric"
+                required
+                aria-label="Monthly rent"
+                value={monthlyRent}
+                onChange={(e) => setMonthlyRent(e.target.value)}
+                onBlur={() => setMonthlyRent((v) => formatAmountOnBlur(v))}
+                placeholder="e.g. 12,000"
+                className="w-full sm:flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+              />
+              <div className="flex items-center gap-1.5 min-w-0 sm:flex-[1.5]">
+                <span
+                  aria-hidden="true"
+                  className="text-gray-400 dark:text-zinc-500 font-semibold shrink-0 select-none"
+                >
+                  +
+                </span>
+                <input
+                  type="text"
+                  maxLength={RENT_NOTE_MAX_LENGTH}
+                  aria-label="Optional rent note"
+                  value={rentNote}
+                  onChange={(e) => setRentNote(e.target.value)}
+                  placeholder="Optional note: deposit, other charges"
+                  className="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5">
+              <div className="flex items-center gap-1.5 min-w-0 sm:flex-[1.9]">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label="Minimum budget"
+                  value={minBudget}
+                  onChange={(e) => setMinBudget(e.target.value)}
+                  onBlur={() => setMinBudget((v) => formatAmountOnBlur(v))}
+                  placeholder="Min (default: Up to)"
+                  className="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+                />
+                <span
+                  aria-hidden="true"
+                  className="text-gray-400 dark:text-zinc-500 font-semibold shrink-0 select-none"
+                >
+                  -
+                </span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  aria-label="Maximum budget"
+                  value={maxBudget}
+                  onChange={(e) => setMaxBudget(e.target.value)}
+                  onBlur={() => setMaxBudget((v) => formatAmountOnBlur(v))}
+                  placeholder="Max (e.g. 10,000)"
+                  className="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5 min-w-0 sm:flex-[1.7]">
+                <span
+                  aria-hidden="true"
+                  className="text-gray-400 dark:text-zinc-500 font-semibold shrink-0 select-none"
+                >
+                  +
+                </span>
+                <input
+                  type="text"
+                  maxLength={RENT_NOTE_MAX_LENGTH}
+                  aria-label="Optional rent note"
+                  value={rentNote}
+                  onChange={(e) => setRentNote(e.target.value)}
+                  placeholder="Optional note: deposit, other charges"
+                  className="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
+            {isOffering ? 'Available From *' : 'Target Move-in Date *'}
+          </label>
+          <input
+            type="text"
+            required
+            value={moveIn}
+            onChange={(e) => setMoveIn(e.target.value)}
+            placeholder="e.g., Immediate / 1st Jan"
+            className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:border-orange-500"
+          />
         </div>
 
         {config && config.enabledTags.length > 0 && (

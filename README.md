@@ -93,4 +93,5 @@ Have a suggestion for a practical, non-discriminatory toggle or ran into an issu
 
 ## Updates
 
+- **v0.1.3:** Replaced the single budget/rent field with structured **Rent / Budget** inputs (optional Min, required Max, and optional note for deposit, extra charges) with numeric formatting and validation.
 - **v0.1.2:** Added two card/post sizes; **Regular (320px)** and **Narrow (140px)**. Can be resized after posting from mod menu. Simplified the post card.
