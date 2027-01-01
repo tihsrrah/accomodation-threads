@@ -90,7 +90,14 @@ Have a suggestion for a practical, non-discriminatory toggle or ran into an issu
 - **[Source Code](https://github.com/tihsrrah/accomodation-threads)** — GitHub repository
 
 ---
+## License
 
+All rights reserved for original `accomodation-threads` code. This repository is
+public for transparency only—please do not copy, redistribute, or deploy it
+without permission. Original Devvit starter template portions from Reddit Inc.
+remain under the BSD-3-Clause license (see `THIRD_PARTY_LICENSES.md`).
+
+---
 ## Updates
 
 - **v0.1.3:** Replaced the single budget/rent field with structured **Rent / Budget** inputs (optional Min, required Max, and optional note for deposit, extra charges) with numeric formatting and validation.
