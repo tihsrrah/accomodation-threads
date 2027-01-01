@@ -1,0 +1,10 @@
+Copyright (c) 2026-2027 github.com/tihsrrah. All rights reserved.
+
+This repository is publicly viewable for transparency (so subreddit moderators
+and users can inspect the app's behavior and permissions). No license is granted
+to copy, modify, redistribute, or deploy the original code in this repository
+without prior written permission.
+
+Portions of the initial project scaffold derive from Reddit Inc.'s Devvit
+starter template and remain subject to the BSD-3-Clause license preserved in
+THIRD_PARTY_LICENSES.md.
